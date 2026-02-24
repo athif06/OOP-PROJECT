@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Activity Plan - Weather App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1> Weather Analytics & Forecast</h1>
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="forecast.html" class="active">My Activity Plan</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="create-activity-section">
+                <h2> Create New Activity Plan</h2>
+                <div class="activity-form">
+                    <div class="form-group">
+                        <label for="activityName">Activity Name:</label>
+                        <input type="text" id="activityName" placeholder="e.g., Hiking, Picnic, Movie night">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="activityDesc">Description:</label>
+                        <textarea id="activityDesc" placeholder="Describe your activity..." rows="3"></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="activityDate">Date:</label>
+                            <input type="date" id="activityDate">
+                        </div>
+                        <div class="form-group">
+                            <label for="activityTime">Time:</label>
+                            <input type="time" id="activityTime">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="activityLocation">Location (optional):</label>
+                        <input type="text" id="activityLocation" placeholder="Where will this happen?">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="activityType">Activity Type:</label>
+                        <select id="activityType" required>
+                            <option value="">-- Select Activity Type --</option>
+                            <option value="indoor">Indoor Activity</option>
+                            <option value="outdoor">Outdoor Activity</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-buttons">
+                        <button id="addActivityBtn" class="btn-primary"> Add to My Activity Plan</button>
+                        <button id="cancelActivityBtn" class="btn-cancel" style="display: none;" onclick="cancelEdit()"> Cancel</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="today-activities-section">
+                <h2> Today's Activities</h2>
+                <div id="todayActivities" class="activities-container">
+                  
+                </div>
+            </section>
+
+            <section class="all-activities-section">
+                <h2> All My Activity Plans</h2>
+                <div id="allActivities" class="activities-list">
+                   
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="forecast.js"></script>
+</body>
+</html>

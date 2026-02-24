@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Analytics & Forecast</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1> Weather Analytics & Forecast</h1>
+            <nav>
+                <a href="index.html" class="active">Home</a>
+                <a href="forecast.html">My Activity Plan</a>
+            </nav>
+        </header>
+
+        <main>
+            <section class="search-section">
+                <h2>Current Weather</h2>
+                <div class="search-box">
+                    <input type="text" id="locationInput" placeholder="Enter city (e.g., Kuala Lumpur, Malaysia)" value="Malaysia">
+                    <button id="searchBtn">Search</button>
+                </div>
+            </section>
+
+            <section class="weather-display">
+                <div class="weather-card">
+                    <h3 id="location">Loading...</h3>
+                    <div class="weather-info">
+                        <div class="temp-info">
+                            <span class="temperature" id="temp">--</span>
+                            <span class="condition" id="condition">--</span>
+                        </div>
+                        <div class="details">
+                            <p>Humidity: <span id="humidity">--</span>%</p>
+                            <p>Wind: <span id="wind">--</span> km/h</p>
+                            <p>Feels like: <span id="feelslike">--</span>°C</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="analytics-section">
+                <h2>Weather Analytics</h2>
+                <div class="analytics-cards">
+                    <div class="analytics-card">
+                        <h4>Average Temperature (3 days)</h4>
+                        <p id="avgTemp">--</p>
+                    </div>
+                    <div class="analytics-card">
+                        <h4>Rain Risk Analysis</h4>
+                        <p id="rainRisk">--</p>
+                    </div>
+                    <div class="analytics-card">
+                        <h4>Recommended Activity</h4>
+                        <p id="activity">--</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="forecast-section">
+                <h2>3-Day Weather Forecast</h2>
+                <div class="forecast-cards" id="forecastCards">
+                    
+                </div>
+            </section>
+
+            <section class="recommendations-section">
+                <h2> Recommended Activities Based on Today's Weather</h2>
+                <div class="recommendations-filters">
+                    <button class="rec-filter-btn active" onclick="filterRecommendations('all')">All Activities</button>
+                    <button class="rec-filter-btn" onclick="filterRecommendations('outdoor')"> Outdoor</button>
+                    <button class="rec-filter-btn" onclick="filterRecommendations('indoor')"> Indoor</button>
+                </div>
+                <div id="recommendedActivities" class="recommended-activities-container">
+                    Loading recommendations...
+                </div>
+            </section>
+
+            <!-- SAVED LOCATIONS SECTION TELAH DIBUANG -->
+        </main>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
